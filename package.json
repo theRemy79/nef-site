@@ -1,0 +1,39 @@
+{
+  "name": "new-england-fishing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 8833",
+    "build": "next build --webpack",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "check": "tsc --noEmit",
+    "generate:importmap": "payload generate:importmap",
+    "seed": "node --env-file=.env.local --import=tsx scripts/seed.mts",
+    "db:init": "wrangler d1 migrations apply nef-cms-dev --local"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@opennextjs/cloudflare": "1.20.16",
+    "@payloadcms/db-d1-sqlite": "3.93.0",
+    "@payloadcms/next": "3.93.0",
+    "@payloadcms/richtext-lexical": "3.93.0",
+    "@payloadcms/storage-r2": "3.93.0",
+    "@payloadcms/ui": "3.93.0",
+    "graphql": "16.11.0",
+    "next": "16.4.5",
+    "payload": "3.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "node": "^24.22.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "wrangler": "4.158.0"
+  }
+}
