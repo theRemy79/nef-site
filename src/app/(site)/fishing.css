@@ -1,0 +1,81 @@
+.fishing-header { background: #fff; border-bottom: 1px solid var(--line); }
+.fishing-header > .shell { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .9rem; }
+.fishing-mark img { height: 60px; width: auto; }
+.site-footer .fishing-mark { width: fit-content; }
+.fishing-header .main-nav { display: flex; flex-wrap: wrap; }
+.fishing-dek { max-width: 42rem; font-size: 1.125rem; color: var(--muted); }
+.editor-desk { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 2rem); margin-block: 2rem; }
+.editor-lead { min-height: 26rem; position: relative; display: flex; align-items: flex-end; isolation: isolate; overflow: hidden; color: white; text-decoration: none; background: var(--deep); }
+.editor-lead img, .editor-lead::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.editor-lead img { object-fit: cover; object-position: center; z-index: -2; }
+.editor-lead::after { content: ""; z-index: -1; background: linear-gradient(0deg, #071f27 0%, #071f27cc 23%, transparent 90%); }
+.editor-lead-copy { padding: clamp(1.25rem, 3.5vw, 2.4rem); }
+.editor-lead-copy .eyebrow { color: #f0d398; }
+.editor-lead h1 { font-size: clamp(3rem, 6vw, 5.25rem); text-wrap: balance; }
+.editor-lead-copy > p:not(.eyebrow) { max-width: 31rem; font-size: 1.125rem; }
+.editor-read { display: inline-block; font-weight: 600; margin-top: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+.editor-picks h2 { font-size: clamp(2.25rem, 3.5vw, 3rem); padding-bottom: .6rem; border-bottom: 2px solid #c59d51; }
+.editor-picks ul { margin: 0; padding: 0; list-style: none; }
+.editor-picks li { border-bottom: 1px solid var(--line); }
+.editor-picks li a { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 1rem; align-items: center; padding-block: .85rem; text-decoration: none; color: var(--ink); }
+.editor-picks li a:hover h3 { text-decoration: underline; text-underline-offset: .14em; }
+.editor-picks img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; }
+.editor-picks img[src="/archive/hal-lyman-buzzards-bay-fly-fishing.webp"] { object-fit: contain; background: #e3e8e5; }
+.editor-picks .eyebrow { margin: 0 0 .3rem; font-size: .67rem; }
+.editor-picks h3 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); }
+.fishing-section, .fishing-index, .fishing-nearby { padding-block: 2.6rem 3.5rem; }
+.fishing-heading { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; justify-content: space-between; }
+.fishing-heading h2, .fishing-nearby h2 { text-transform: uppercase; }
+.fishing-heading a, .fishing-byline a { font-weight: 600; }
+.fishing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+.fishing-grid:empty { display: none; }
+.fishing-card .directory-card-bottom a { color: var(--ink); text-decoration: none; }
+.fishing-card .directory-card-bottom a:hover { text-decoration: underline; }
+.fishing-intro { padding-block: clamp(2.5rem, 5vw, 4.5rem) 1.6rem; }
+.fishing-index .fishing-intro { padding-top: 0; }
+.fishing-intro h1 { font-size: clamp(2.55rem, 4.5vw, 4.7rem); }
+.fishing-byline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; color: var(--muted); }
+.fishing-cover { margin-block: .5rem 1.65rem; }
+.fishing-cover img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 42rem;
+  margin-inline: auto;
+  border-radius: .2rem;
+}
+.fishing-cover-moosehead img { width: 100%; object-fit: cover; object-position: center 86%; }
+.fishing-cover .cover-caption { text-align: center; }
+.fishing-card img[src="/archive/moosehead.webp"] { object-position: center 79%; }
+.fishing-card img[src="/archive/old-saybrook.webp"],
+.fishing-card img[src="/archive/plymouth.webp"],
+.fishing-card img[src="/archive/woods-hole.webp"] { object-position: center 70%; }
+.fishing-card img[src="/archive/hal-lyman-buzzards-bay-fly-fishing.webp"],
+.fishing-card img[src="/archive/rhode-island-fluke.webp"],
+.fishing-card img[src="/archive/tube-lures-for-freshwater-bass.webp"] { object-fit: contain; }
+.fishing-card:has(img[src="/archive/tube-lures-for-freshwater-bass.webp"]) .directory-card-image { background: white; }
+.fishing-article-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); align-items: start; gap: 2rem; margin-block: 2rem 4rem; }
+.fishing-article-grid .article-prose { margin-inline: 0; }
+.fishing-source { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .95rem; color: var(--muted); }
+.fishing-nearby { background: var(--coast); }
+.fishing-places { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; margin: 1.2rem 0 1.75rem; list-style: none; }
+.fishing-places a { display: inline-block; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: .2rem; text-decoration: none; }
+@media (max-width: 850px) {
+  .fishing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fishing-article-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fishing-grid { grid-template-columns: minmax(0, 1fr); }
+  .fishing-header > .shell { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .fishing-header .main-nav { min-height: 0; gap: .15rem 1rem; margin-left: 0; }
+}
+
+.fishing-index > .live-ad-leaderboard { margin-block: 1.5rem; }
+.fishing-index > .live-ad-infeed { margin-block: 2rem; }
+.fishing-nearby .guide-partners { margin-top: 1.2rem; }
+.fishing-nearby .guide-listing-cta a { height: 100%; }
+
+@media (max-width: 760px) {
+  .editor-desk { grid-template-columns: minmax(0, 1fr); }
+  .editor-lead { min-height: 21rem; }
+}

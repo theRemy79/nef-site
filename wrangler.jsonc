@@ -1,0 +1,10 @@
+{
+  "name": "nef-cms-dev",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {"directory": ".open-next/assets", "binding": "ASSETS"},
+  "d1_databases": [{"binding": "D1", "database_name": "nef-cms-dev", "database_id": "00000000-0000-0000-0000-000000000003"}],
+  "r2_buckets": [{"binding": "R2", "bucket_name": "nef-cms-dev-media"}],
+  "vars": {"SITE_URL": "http://localhost:8833"}
+}

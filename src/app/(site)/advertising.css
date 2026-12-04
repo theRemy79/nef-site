@@ -1,0 +1,229 @@
+/* Measured advertising: artwork keeps its supplied aspect ratio and never changes article markup. */
+.live-ad {
+  margin: 24px auto;
+  text-align: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.live-ad-label {
+  display: block;
+  font: 10px/1.5 var(--font-body, Arial, sans-serif);
+  letter-spacing: 0.08em;
+  color: #53626b;
+  margin-bottom: 7px;
+}
+.live-ad a {
+  display: inline-block;
+  max-width: 100%;
+}
+.live-ad img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.live-ad:not(.has-ad):has(.ad-loading-space) {
+  margin: 0;
+}
+.live-ad .ad-loading-space {
+  display: block;
+  min-height: 1px;
+}
+.live-ad .ad-slot {
+  margin: 0;
+}
+.live-ad-rectangle img {
+  max-width: 300px;
+}
+.paid-takeover {
+  position: relative;
+  background: #eef1e7;
+  padding: 1px 0;
+}
+.paid-takeover > .takeover-content {
+  background: white;
+  max-width: 1100px;
+  margin: auto;
+}
+.paid-takeover > .takeover-content .shell {
+  max-width: 1020px;
+}
+.paid-rail {
+  position: absolute;
+  top: 180px;
+  bottom: 24px;
+  width: var(--rail-width);
+  z-index: 5;
+}
+.paid-rail-left {
+  left: max(16px, calc(50% - 730px));
+}
+.paid-rail-right {
+  right: max(16px, calc(50% - 730px));
+}
+.paid-rail .live-ad-label {
+  font-size: 8px;
+}
+.takeover-top:has(.has-ad) {
+  max-width: 970px;
+}
+.ad-report-table {
+  overflow: auto;
+}
+.ad-report-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 740px;
+}
+.ad-report-table th,
+.ad-report-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dce2e5;
+}
+.ad-report-table th {
+  background: #eef2f4;
+}
+.ad-report-summary {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.ad-report-summary > div {
+  padding: 20px;
+  background: #eef2f4;
+  flex: 1;
+  min-width: 160px;
+}
+.ad-report-summary strong {
+  display: block;
+  font-size: 32px;
+}
+.ad-demo-controls {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ad-spec-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ad-spec-list > article {
+  border: 1px solid #dce2e5;
+  padding: 24px;
+}
+@media (min-width: 960px) {
+  .paid-takeover {
+    --rail-width: clamp(80px, calc((100vw - 976px) / 2), 160px);
+    --rail-clearance: clamp(24px, 2.4vw, 36px);
+  }
+  .paid-takeover > .takeover-content {
+    width: calc(100% - (var(--rail-width) + var(--rail-clearance)) * 2);
+  }
+  .paid-rail { top: clamp(80px, calc(100dvh - 635px), 180px); }
+  .paid-rail > .live-ad { position: sticky; top: 24px; margin-top: 0; }
+  .paid-rail .live-ad a,
+  .paid-rail .live-ad img { display: block; width: 100%; }
+  .paid-takeover > .takeover-top {
+    width: calc(100% - (var(--rail-width) + var(--rail-clearance)) * 2);
+  }
+}
+@media (width < 960px) {
+  .paid-rail { display: none; }
+}
+@media (max-width: 600px) {
+  .live-ad img {
+    width: 320px;
+    max-width: 100%;
+    height: auto;
+  }
+  .live-ad-rectangle img {
+    width: 300px;
+  }
+  .ad-spec-list {
+    grid-template-columns: 1fr;
+  }
+  .paid-takeover > .takeover-content .shell {
+    max-width: 100%;
+  }
+  .live-ad-label {
+    font-size: 9px;
+  }
+}
+
+/* Reserve display dimensions while lazy-loading creative to avoid moving editorial content. */
+.live-ad .ad-loading-space {
+  min-height: 120px;
+}
+.live-ad-rectangle .ad-loading-space {
+  min-height: 280px;
+}
+.takeover-top .live-ad .ad-loading-space {
+  min-height: 1px;
+}
+@media (max-width: 600px) {
+  .live-ad .ad-loading-space {
+    min-height: 130px;
+  }
+  .live-ad-rectangle .ad-loading-space {
+    min-height: 280px;
+  }
+  .takeover-top .live-ad .ad-loading-space {
+    min-height: 1px;
+  }
+}
+.paid-takeover-photo {
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  padding: 24px 20px 64px;
+}
+.takeover-example-note {
+  position: relative;
+  z-index: 6;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  background: #102e40;
+  color: white;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+.paid-takeover-photo > .takeover-content {
+  box-shadow: 0 12px 50px #081c2440;
+}
+.paid-takeover-photo .takeover-top {
+  background: white;
+  padding: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 1490px) {
+  .paid-takeover-photo {
+    padding: 20px 24px 40px;
+  }
+}
+@media (max-width: 600px) {
+  .paid-takeover-photo {
+    padding: 12px 12px 24px;
+    background-attachment: scroll;
+  }
+  .takeover-example-note {
+    font-size: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .paid-takeover-photo .takeover-top {
+    padding: 0;
+    margin-bottom: 12px;
+  }
+}
+.live-ad-infeed.has-ad { padding: 12px; border: 1px solid #cbdce7; border-radius: 5px; background: white; text-align: left; }
+.live-ad-infeed .live-ad-label { font-size: 9px; }
+.live-ad-infeed a, .live-ad-infeed picture, .live-ad-infeed img { display: block; width: 100%; }
+/* Keep advertising disclosures legible over any advertiser-selected skin. */
+.paid-rail .live-ad-label { color: #fff; background: #101010; padding: 5px; font-size: 9px; }
+.live-ad.ad-empty { display: none; }
+.collection-intro > .cards + .cards { margin-top: var(--gap, 24px); }
