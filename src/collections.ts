@@ -40,8 +40,55 @@ const common: Field[] = [
   seo,
 ]
 
+const editorialHelp: Record<string, string> = {
+  "title": "Headline on the page and title on story, destination, or episode cards.",
+  "path": "The public URL path. Keep established paths stable so existing links continue to work.",
+  "status": "Controls public visibility. Draft is for staff review and Published makes the record public.",
+  "summary": "Short description used on cards and as the fallback description where the page supports it.",
+  "body": "Formatted page content, including links, headings, and inline media.",
+  "cover": "Media image used on the page and cards. Takes priority over the imported cover path.",
+  "coverPath": "Fallback for imported images. Choose a Media cover for new content.",
+  "publishedAt": "Date used to sort public content by recency.",
+  "legacyID": "Original WordPress record ID used during import and reconciliation.",
+  "coverCaption": "Caption accompanying the article cover.",
+  "state": "State shown on the destination and on linked story cards.",
+  "latitude": "Latitude in decimal degrees. Enter both coordinates to match nearby My Northeast Guide listings.",
+  "longitude": "Longitude in decimal degrees. Enter both coordinates to match nearby My Northeast Guide listings.",
+  "season": "Season number used to sort episodes and shown on episode cards.",
+  "episode": "Episode number used to order episodes and shown on Watch cards.",
+  "archivePublication": "Original magazine name shown in the source note when Archive Issue is set.",
+  "archiveIssue": "Original issue shown near the byline and in the source note.",
+  "archiveCredit": "Original writer credit shown in the article byline.",
+  "archivePhotography": "Original photographer credit shown on the article.",
+  "archiveExcerpt": "Changes the source note to say this was adapted from an excerpt.",
+  "category": "Controls the topic label and Saltwater or Freshwater index placement. Use a supported topic key.",
+  "featured": "Makes the story eligible for the homepage lead position.",
+}
+const hiddenEditorialFields: Record<string, string[]> = {
+  all: ['seo', 'sourceKey'],
+  articles: ['topics'],
+  episodes: ['destination', 'body', 'cover', 'coverPath', 'publishedAt'],
+  destinations: ['summary', 'body', 'cover', 'coverPath', 'publishedAt', 'sections'],
+}
+
+function withEditorialHelp(fields: Field[], collection: string, parent = ''): Field[] {
+  return fields.map((field) => {
+    if (!('name' in field)) return field
+    const key = parent ? `${parent}.${field.name}` : field.name
+    if (hiddenEditorialFields.all.includes(key) || hiddenEditorialFields[collection]?.includes(key)) {
+      return { ...field, admin: { ...field.admin, hidden: true } } as Field
+    }
+    const existingDescription = field.admin && 'description' in field.admin ? field.admin.description : undefined
+    const description = editorialHelp[key] || existingDescription
+    const admin = description ? { ...field.admin, description } : field.admin
+    return ('fields' in field
+      ? { ...field, admin, fields: withEditorialHelp(field.fields, collection, key) }
+      : { ...field, admin }) as Field
+  })
+}
+
 function editorial(slug: string, fields: Field[]): CollectionConfig {
-  return { slug, access: editorialAccess, admin: { useAsTitle: 'title' }, fields: [...common, ...fields] }
+  return { slug, access: editorialAccess, admin: { useAsTitle: 'title' }, fields: withEditorialHelp([...common, ...fields], slug) }
 }
 
 export const collections: CollectionConfig[] = [
@@ -49,12 +96,13 @@ export const collections: CollectionConfig[] = [
     access: { create: admin, delete: admin, read: ({ req }) => isAdmin(req) || (req.user ? { id: { equals: req.user.id } } : false),
       update: ({ req }) => isAdmin(req) || (req.user ? { id: { equals: req.user.id } } : false) },
     fields: [{ name: 'role', type: 'select', required: true, defaultValue: 'editor', options: ['admin', 'editor'],
+      admin: { description: 'Controls access to the editor or to full site administration.' },
       saveToJWT: true, access: { create: adminField, update: adminField },
       hooks: { beforeChange: [async ({ value, operation, req }) => operation === 'create' && !req.user &&
         await req.payload.count({ collection: 'users', overrideAccess: true, req }).then(result => result.totalDocs === 0) ? 'admin' : value] } }],
   },
   { slug: 'media', access: { create: signedIn, update: signedIn, delete: signedIn, read: () => true },
-    upload: { mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] }, fields: [text('alt'), { name: 'rightsConfirmed', type: 'checkbox', defaultValue: false }],
+    upload: { mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] }, fields: [{ ...text('alt'), admin: { description: 'Accessible description of what the image shows.' } } as Field, { name: 'rightsConfirmed', type: 'checkbox', defaultValue: false, admin: { description: 'Confirm that this image is cleared for its intended use. Required for advertising creative.' } }],
     hooks: { beforeChange: [mediaChanging], afterChange: [mediaChanged], beforeDelete: [mediaDeleting] } },
   editorial('articles', [contentDestination, { name: 'coverCaption', type: 'textarea', admin: { description: 'Caption and attribution for the imported cover photo.' } }, { name: 'topics', type: 'array', fields: [text('label'), text('slug')] }, text('archivePublication'), text('archiveIssue'), text('archiveCredit'), { name: 'archiveExcerpt', type: 'checkbox', defaultValue: false }, text('category'), { name: 'featured', type: 'checkbox', defaultValue: false }]),
   { ...editorial('destinations', [

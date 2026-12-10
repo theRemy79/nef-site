@@ -1,3 +1,4 @@
+import { withAdFieldHelp } from "./ad-field-help";
 import type { CollectionConfig, Field, GlobalConfig, RelationshipField, TextField } from "payload";
 import { admin, adminField, own, ownOrStaff, staff, staffField } from "./lib/ad-access";
 import { campaignChanged, campaignDeleted, campaignDeleting, orderChanged, placementChanged,
@@ -30,7 +31,7 @@ export const Advertisers: CollectionConfig = {
   admin: { group: "Advertising", useAsTitle: "name" },
   access: { read: staff, create: staff, update: staff, delete: () => false },
   hooks: { afterChange: [reprojectAdvertiser] },
-  fields: [
+  fields: withAdFieldHelp([
     text("name", true),
     text("contactEmail"),
     relation("user", "users"),
@@ -45,7 +46,7 @@ export const Advertisers: CollectionConfig = {
       },
     },
     { name: "notes", type: "textarea" },
-  ],
+  ], "advertisers"),
 };
 export const Placements: CollectionConfig = {
   slug: "placements",
@@ -57,7 +58,7 @@ export const Placements: CollectionConfig = {
     update: admin,
     delete: () => false,
   },
-  fields: [
+  fields: withAdFieldHelp([
     text("name", true),
     { name: "key", type: "text", required: true, unique: true },
     {
@@ -76,7 +77,7 @@ export const Placements: CollectionConfig = {
     text("desktopSize"),
     text("mobileSize"),
     { name: "active", type: "checkbox", defaultValue: false },
-  ],
+  ], "placements"),
 };
 export const Campaigns: CollectionConfig = {
   slug: "campaigns",
@@ -92,7 +93,7 @@ export const Campaigns: CollectionConfig = {
     beforeDelete: [campaignDeleting],
     afterDelete: [campaignDeleted],
   },
-  fields: [
+  fields: withAdFieldHelp([
     { ...relation("user", "users"), access: { update: adminField, create: adminField } },
     text("name"),
     relation("advertiser", "advertisers"),
@@ -168,7 +169,7 @@ export const Campaigns: CollectionConfig = {
     text("clickURL"),
     { name: "creativeApproved", type: "checkbox", defaultValue: false },
     { name: "moderatorNotes", type: "textarea", access: { read: staffField } },
-  ],
+  ], "campaigns"),
 };
 export const Orders: CollectionConfig = {
   slug: "orders",
@@ -180,7 +181,7 @@ export const Orders: CollectionConfig = {
     update: () => false,
     delete: () => false,
   },
-  fields: [
+  fields: withAdFieldHelp([
     relation("user", "users"),
     relation("campaign", "campaigns"),
     text("stripeSessionId"),
@@ -190,12 +191,12 @@ export const Orders: CollectionConfig = {
     text("currency"),
     { name: "paidAt", type: "date" },
     text("lastEventId"),
-  ],
+  ], "orders"),
 };
 
 export const AdvertisingSettings: GlobalConfig = {
   slug: "site-settings",
   access: { read: staff, update: admin },
   hooks: { afterChange: [syncAdSettings] },
-  fields: [{ name: "showDesignExamples", type: "checkbox", defaultValue: false }],
+  fields: withAdFieldHelp([{ name: "showDesignExamples", type: "checkbox", defaultValue: false }], "site-settings"),
 };
