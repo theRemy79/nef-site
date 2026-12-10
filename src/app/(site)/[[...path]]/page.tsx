@@ -8,6 +8,7 @@ import DirectoryCard from '@/components/DirectoryCard'
 import { nearby, origin } from '@/lib/directory'
 import { coverOf, placeOf, published, type Location, type Story } from '@/lib/editorial'
 import { topics } from '../../../../content/archive'
+import { fishingMetadata, fishingSiteOrigin } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -158,14 +159,24 @@ async function Destination({ location, stories }: { location: Location; stories:
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { path = [] } = await params
-  if (!path.length) return {}
-  const key = `/${path.join('/')}/`
+  const key = path.length ? `/${path.join('/')}/` : '/'
+  const siteOrigin = await fishingSiteOrigin()
   const index = indexes[key as keyof typeof indexes]
-  if (index) return { title: index[0], description: index[1] }
+  if (index) return fishingMetadata({ path: key, title: index[0], description: index[1] }, null, siteOrigin)
+  if (key === '/') return fishingMetadata({
+    path: key,
+    title: 'New England Fishing',
+    description: 'Fishing stories, techniques and destinations from across New England.',
+  }, null, siteOrigin)
   const { stories, locations } = await published()
   const story = stories.find(entry => entry.path === key)
-  if (story) return { title: story.title, description: story.summary, openGraph: { images: [coverOf(story)].filter(url => url.startsWith('https://')) } }
-  return { title: locations.find(entry => entry.path === key)?.title }
+  if (story) return fishingMetadata({
+    path: key, title: story.title, description: story.summary, image: coverOf(story), article: true,
+  }, story.seo, siteOrigin)
+  const location = locations.find(entry => entry.path === key)
+  return location ? fishingMetadata({
+    path: key, title: location.title, description: `Fishing stories and places near ${location.title}.`,
+  }, location.seo, siteOrigin) : {}
 }
 
 export default async function Page({ params }: Props) {

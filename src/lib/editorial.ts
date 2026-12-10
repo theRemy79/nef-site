@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { getPayload } from 'payload'
 import config from '../payload.config'
 import { topics } from '../../content/archive'
+import type { SEOOverrides } from './seo'
 
 export type Location = {
   id: number
@@ -10,6 +11,7 @@ export type Location = {
   state: string
   latitude?: number
   longitude?: number
+  seo?: SEOOverrides | null
 }
 export type Story = {
   id: number
@@ -27,6 +29,7 @@ export type Story = {
   archiveExcerpt?: boolean
   body?: Parameters<typeof import('@payloadcms/richtext-lexical/react').RichText>[0]['data']
   featured?: boolean
+  seo?: SEOOverrides | null
 }
 
 export const placeOf = (story: Story) => typeof story.destination === 'object' && story.destination ? story.destination : undefined

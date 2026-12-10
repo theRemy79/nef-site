@@ -17,6 +17,7 @@ const contentDestination: Field = {
   admin: { description: 'Use this destination’s map location to show nearby Directory businesses.' },
 }
 const seo: Field = {
+  admin: { description: 'Optional search and sharing overrides for this page. Leave blank to use the page defaults.' },
   name: 'seo',
   type: 'group',
   fields: [
@@ -63,9 +64,19 @@ const editorialHelp: Record<string, string> = {
   "archiveExcerpt": "Changes the source note to say this was adapted from an excerpt.",
   "category": "Controls the topic label and Saltwater or Freshwater index placement. Use a supported topic key.",
   "featured": "Makes the story eligible for the homepage lead position.",
+  "seo.title": "Browser tab and search title. Defaults to the page title.",
+  "seo.description": "Suggested search snippet. Defaults to the page description.",
+  "seo.canonical": "Preferred public URL for search engines. Leave blank to use this page’s URL.",
+  "seo.robots": "Optional search instructions. Use noindex to prevent indexing or nofollow to discourage following links.",
+  "seo.socialTitle": "Title shown when this page is shared through Open Graph.",
+  "seo.socialDescription": "Description shown in Open Graph link previews.",
+  "seo.socialImage": "Image URL for Open Graph sharing. Defaults to the cover or site image.",
+  "seo.twitterTitle": "Optional X / Twitter share title. Defaults to the Open Graph title.",
+  "seo.twitterDescription": "Optional X / Twitter share description. Defaults to the Open Graph description.",
+  "seo.twitterImage": "Optional X / Twitter share image URL. Defaults to the Open Graph image.",
 }
 const hiddenEditorialFields: Record<string, string[]> = {
-  all: ['seo', 'sourceKey'],
+  all: ['seo.keywords', 'seo.breadcrumbTitle', 'sourceKey'],
   articles: ['topics'],
   episodes: ['destination', 'body', 'cover', 'coverPath', 'publishedAt'],
   destinations: ['summary', 'body', 'cover', 'coverPath', 'publishedAt', 'sections'],
