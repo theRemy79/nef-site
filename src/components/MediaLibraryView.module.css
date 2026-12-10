@@ -1,0 +1,64 @@
+.view {
+  margin-block: 0.75rem 1.25rem;
+}
+
+.switcher {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 0.4rem;
+}
+
+.switcher button {
+  min-height: 2.25rem;
+  padding-inline: 0.8rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.switcher button[aria-pressed="true"] {
+  background: var(--theme-elevation-800);
+  color: var(--theme-elevation-0);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.grid > li {
+  min-width: 0;
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 0.4rem;
+  background: var(--theme-elevation-50);
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 2px;
+}
+
+.filename {
+  display: block;
+  padding: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+:global(.collection-list--media .collection-list__wrap):has(.view[data-media-library-view="grid"])
+  > :global(.collection-list__tables) {
+  display: none;
+}
