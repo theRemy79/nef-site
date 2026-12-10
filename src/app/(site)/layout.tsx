@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { origin } from '@/lib/directory'
+import Script from 'next/script'
+import { getListed, origin } from '@/lib/directory'
 import './site.css'
 import './advertising.css'
 import './fishing.css'
@@ -18,13 +19,14 @@ function Wordmark() {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>
+    <Script src="/water-conditions.js" />
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header>
       <div className="topline"><div className="shell">
-        <span>PART OF MY NORTHEAST GUIDE</span>
+        <span>SIX STATES. ONE MORE CAST.</span>
         <nav className="network-nav" aria-label="Network sites">
           <a href={origin}>Directory</a>
-          <a href="https://negt-site.pages.dev/">Golf</a>
+          <a href="https://golfandleisurenewengland.com/">Golf</a>
           <a href="https://newengland-boating.pages.dev/">Boating</a>
           <Link href="/" aria-current="true">Fishing</Link>
         </nav>
@@ -33,7 +35,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <Wordmark />
         <nav className="main-nav" aria-label="Fishing">
           <Link href="/saltwater/">Saltwater</Link><Link href="/freshwater/">Freshwater</Link>
-          <Link href="/destinations/">Destinations</Link><Link href="/archive/">Archive</Link>
+          <Link href="/destinations/">Destinations</Link><Link href="/watch/">Watch</Link><Link href="/archive/">Archive</Link>
+          <a className="header-cta" href={getListed}>List your business</a>
         </nav>
       </div></div>
     </header>
@@ -43,10 +46,11 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div><Wordmark /><p>Fishing stories from the coast to the inland lakes.</p></div>
         <nav aria-label="Explore fishing"><h3>Explore Fishing</h3>
           <Link href="/saltwater/">Saltwater</Link><Link href="/freshwater/">Freshwater</Link>
-          <Link href="/destinations/">Destinations</Link><Link href="/archive/">Magazine archive</Link>
+          <Link href="/destinations/">Destinations</Link><Link href="/watch/">New England Fishing TV</Link>
+          <Link href="/archive/">Magazine archive</Link>
         </nav>
         <nav aria-label="Our network"><h3>Our network</h3>
-          <a href={origin}>My Northeast Guide</a><a href="https://negt-site.pages.dev/">New England Golf Trail</a>
+          <a href={origin}>My Northeast Guide</a><a href="https://golfandleisurenewengland.com/">Golf & Leisure New England</a>
           <a href="https://newengland-boating.pages.dev/">New England Boating</a>
         </nav>
       </div>

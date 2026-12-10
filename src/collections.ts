@@ -1,5 +1,6 @@
 import { admin, adminField, isAdmin, isStaff } from './lib/ad-access'
 import { mediaChanging, mediaChanged, mediaDeleting, destinationChanging } from './lib/ad-cms'
+import { videoURL } from './lib/video'
 import type { CollectionConfig, Field } from 'payload'
 
 const signedIn: NonNullable<CollectionConfig['access']>['create'] = ({ req }) => Boolean(isStaff(req))
@@ -27,10 +28,12 @@ const seo: Field = {
     text('twitterImage'), text('breadcrumbTitle'),
   ],
 }
+const contentPath: Field = { name: 'path', type: 'text', required: true, unique: true, validate: (value: unknown) =>
+  typeof value === 'string' && /^\/(?:(?:[a-z0-9-]|%[a-f0-9]{2})+\/)+$/.test(value) || 'Enter a path such as /destinations/maine/belfast/' }
+
 const common: Field[] = [
   { name: 'title', type: 'text', required: true },
-  { name: 'path', type: 'text', required: true, unique: true, validate: (value: unknown) =>
-    typeof value === 'string' && /^\/(?:(?:[a-z0-9-]|%[a-f0-9]{2})+\/)+$/.test(value) || 'Enter a path such as /destinations/maine/belfast/' },
+  contentPath,
   { name: 'status', type: 'select', options: ['draft', 'published'], defaultValue: 'draft', index: true, required: true },
   { name: 'summary', type: 'textarea' },
   { name: 'body', type: 'richText' },
@@ -99,7 +102,13 @@ function withEditorialHelp(fields: Field[], collection: string, parent = ''): Fi
 }
 
 function editorial(slug: string, fields: Field[]): CollectionConfig {
-  return { slug, access: editorialAccess, admin: { useAsTitle: 'title' }, fields: withEditorialHelp([...common, ...fields], slug) }
+  const path: Field = {
+    name: 'path', type: 'text', required: true, unique: true,
+    validate: (value: unknown) => typeof value === 'string' && /^\/watch\/[a-z0-9-]+\/$/.test(value)
+      || 'Enter an episode path such as /watch/boston-harbor/',
+  }
+  const base = slug === 'episodes' ? common.map(field => field === contentPath ? path : field) : common
+  return { slug, access: editorialAccess, admin: { useAsTitle: 'title', preview: (doc) => `/preview/${slug}/${doc.id}/` }, fields: withEditorialHelp([...base, ...fields], slug) }
 }
 
 export const collections: CollectionConfig[] = [
@@ -115,7 +124,27 @@ export const collections: CollectionConfig[] = [
   { slug: 'media', access: { create: signedIn, update: signedIn, delete: signedIn, read: () => true },
     upload: { mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] }, fields: [{ ...text('alt'), admin: { description: 'Accessible description of what the image shows.' } } as Field, { name: 'rightsConfirmed', type: 'checkbox', defaultValue: false, admin: { description: 'Confirm that this image is cleared for its intended use. Required for advertising creative.' } }],
     hooks: { beforeChange: [mediaChanging], afterChange: [mediaChanged], beforeDelete: [mediaDeleting] } },
-  editorial('articles', [contentDestination, { name: 'coverCaption', type: 'textarea', admin: { description: 'Caption and attribution for the imported cover photo.' } }, { name: 'topics', type: 'array', fields: [text('label'), text('slug')] }, text('archivePublication'), text('archiveIssue'), text('archiveCredit'), { name: 'archiveExcerpt', type: 'checkbox', defaultValue: false }, text('category'), { name: 'featured', type: 'checkbox', defaultValue: false }]),
+  editorial('articles', [
+    contentDestination,
+    { name: 'coverCaption', type: 'textarea', admin: { description: 'Caption and attribution for the imported cover photo.' } },
+    { name: 'topics', type: 'array', fields: [text('label'), text('slug')] },
+    text('archivePublication'),
+    text('archiveIssue'),
+    { name: 'archiveCredit', type: 'text', label: 'Archive author' },
+    { name: 'archivePhotography', type: 'text', label: 'Archive photography' },
+    { name: 'archiveExcerpt', type: 'checkbox', defaultValue: false },
+    text('category'),
+    { name: 'featured', type: 'checkbox', defaultValue: false },
+  ]),
+  editorial('episodes', [
+    contentDestination,
+    { name: 'sourceKey', type: 'text', admin: { readOnly: true } },
+    { name: 'videoURL', label: 'YouTube video', type: 'text', required: true,
+      admin: { description: 'Enter the 11-character YouTube video ID or a YouTube watch link.' },
+      validate: (value: unknown) => typeof value === 'string' && Boolean(videoURL(value)) || 'Enter a valid YouTube video link or ID.' },
+    { name: 'season', type: 'number', min: 1 },
+    { name: 'episode', type: 'number', min: 1 },
+  ]),
   { ...editorial('destinations', [
     { name: 'state', type: 'text', required: true }, { name: 'latitude', type: 'number', min: -90, max: 90 },
     { name: 'longitude', type: 'number', min: -180, max: 180 },

@@ -53,7 +53,7 @@ class Deploy(network.Deploy):
                 self.wrangler('r2', 'object', 'put', f'{BUCKET}/{key}', '--file', str(artwork),
                               '--content-type', 'image/webp', '--remote', '--config', str(self.config))
 
-        tables = {'destinations', 'articles', 'media', 'advertisers', 'placements', 'campaigns',
+        tables = {'destinations', 'articles', 'episodes', 'media', 'advertisers', 'placements', 'campaigns',
                   'campaigns_allocations', 'site_settings', 'ad_config', 'ad_bookings', 'ad_flights', 'ad_units'}
         database = self.database_path('d1')
         dump = PRIVATE / 'seed.sql'

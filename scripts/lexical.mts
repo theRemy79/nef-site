@@ -1,4 +1,14 @@
 export type Block = { tag: string; parts: [string, string | null][] }
+
+export function archiveBody(lines: string[]) {
+  return lexical(lines.map(line => {
+    const heading = /^(#{2,3}) (.+)$/.exec(line)
+    return heading
+      ? { tag: `h${heading[1].length}`, parts: [[heading[2], null]] }
+      : { tag: 'p', parts: [[line, null]] }
+  }))
+}
+
 function editorialURL(raw: string | null) {
   if (!raw) return null
   const normalized = raw.trim().replaceAll(' ', '%20')

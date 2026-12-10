@@ -26,6 +26,7 @@ export type Story = {
   archivePublication?: string
   archiveIssue?: string
   archiveCredit?: string
+  archivePhotography?: string
   archiveExcerpt?: boolean
   body?: Parameters<typeof import('@payloadcms/richtext-lexical/react').RichText>[0]['data']
   featured?: boolean
