@@ -121,7 +121,7 @@ export const collections: CollectionConfig[] = [
       hooks: { beforeChange: [async ({ value, operation, req }) => operation === 'create' && !req.user &&
         await req.payload.count({ collection: 'users', overrideAccess: true, req }).then(result => result.totalDocs === 0) ? 'admin' : value] } }],
   },
-  { slug: 'media', access: { create: signedIn, update: signedIn, delete: signedIn, read: () => true },
+  { slug: 'media', admin: { components: { beforeListTable: ['@/components/MediaLibraryView#MediaLibraryView'] } }, access: { create: signedIn, update: signedIn, delete: signedIn, read: () => true },
     upload: { mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] }, fields: [{ ...text('alt'), admin: { description: 'Accessible description of what the image shows.' } } as Field, { name: 'rightsConfirmed', type: 'checkbox', defaultValue: false, admin: { description: 'Confirm that this image is cleared for its intended use. Required for advertising creative.' } }],
     hooks: { beforeChange: [mediaChanging], afterChange: [mediaChanged], beforeDelete: [mediaDeleting] } },
   editorial('articles', [
