@@ -2,7 +2,7 @@
 export const metadata = { title: "Privacy policy" }
 
 export default function PrivacyPolicy() {
-  return <article className="shell section prose">
+  return <article className="shell section prose fishing-policy">
     <h1>Privacy Policy</h1>
     <p>Northeast Media Group operates New England Fishing. This notice explains how we handle information when you browse the site or contact us.</p>
     <h2>Information we receive</h2>

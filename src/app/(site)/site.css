@@ -319,3 +319,17 @@ h2,h3{text-transform:uppercase}
 .directory-badge-silver { --tier-fill:#e8edef; color:#53646c; }
 .directory-badge-gold { --tier-fill:#f4dfa2; color:#8e651e; }
 .directory-badge-platinum { --tier-fill:#dce9ef; color:#31586c; }
+
+.staff-preview-notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 16px auto;
+  padding: 10px 16px;
+  border-left: 3px solid currentColor;
+  background: #e7eef1;
+  color: #263b46;
+}
+.staff-preview-notice p { margin: 0; }
+.staff-preview-notice a { text-decoration: underline; }

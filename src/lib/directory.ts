@@ -1,5 +1,6 @@
 export const origin = 'https://directory-mneg.pages.dev'
 export const directory = 'https://directory.mynortheastguide.com'
+export const getListed = origin + '/partners/?site=fishing'
 
 
 type Listing = { id: number; slug: string; name: string; summary?: string; town?: string; state?: string; placement?: string; partnerTier?: string; category?: string; image?: string; demo?: boolean; distanceMiles: number }

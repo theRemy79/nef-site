@@ -1,8 +1,9 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 export type AdDeliveryState =
   "loading" | "ready" | "empty" | "unavailable" | "hidden" | "image-error";
-export default function AdSlot({
+function PublicAdSlot({
   placementKey,
   destination = "*",
   format = "leaderboard",
@@ -200,4 +201,11 @@ export default function AdSlot({
       )}
     </aside>
   );
+}
+
+
+export default function AdSlot(props: Parameters<typeof PublicAdSlot>[0]) {
+  const path = usePathname();
+  if (path?.startsWith("/preview/")) return null;
+  return <PublicAdSlot {...props} />;
 }
