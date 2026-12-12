@@ -1,0 +1,19 @@
+.article-cover-field .upload-field-card .thumbnail {
+  width: min(320px, 100%);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  background: var(--theme-elevation-100);
+}
+
+.article-cover-field .upload-field-card .thumbnail img {
+  display: block;
+  object-fit: contain;
+}
+
+.article-cover-field .upload-field-card,
+.article-cover-field .upload-relationship-details,
+.article-cover-field .upload-relationship-details__imageAndDetails {
+  flex-wrap: wrap;
+}

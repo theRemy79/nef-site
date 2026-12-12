@@ -62,3 +62,12 @@
   > :global(.collection-list__tables) {
   display: none;
 }
+
+button.card {
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}

@@ -1,3 +1,4 @@
+import { articleSort } from './article-editorial'
 import { cache } from 'react'
 import { getPayload } from 'payload'
 import config from '../payload.config'
@@ -23,6 +24,8 @@ export type Story = {
   cover?: { url?: string; alt?: string } | number | null
   coverPath?: string
   coverCaption?: string
+  hideHeroImage?: boolean
+  coverFit?: 'cover' | 'contain' | null
   archivePublication?: string
   archiveIssue?: string
   archiveCredit?: string
@@ -40,7 +43,7 @@ export const coverOf = (story: Story) =>
 export const published = cache(async () => {
   const payload = await getPayload({ config })
   const [articles, destinations] = await Promise.all([
-    payload.find({ collection: 'articles', where: { status: { equals: 'published' } }, sort: '-publishedAt', pagination: false, depth: 1 }),
+    payload.find({ collection: 'articles', where: { status: { equals: 'published' } }, sort: articleSort, pagination: false, depth: 1 }),
     payload.find({ collection: 'destinations', where: { status: { equals: 'published' } }, sort: 'title', pagination: false, depth: 0 }),
   ])
   return { stories: articles.docs as Story[], locations: destinations.docs as Location[] }

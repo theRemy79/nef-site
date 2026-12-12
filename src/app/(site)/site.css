@@ -333,3 +333,28 @@ h2,h3{text-transform:uppercase}
 }
 .staff-preview-notice p { margin: 0; }
 .staff-preview-notice a { text-decoration: underline; }
+
+.article-author { display: inline-flex; align-items: center; gap: .55rem; }
+.article-author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+:is(.article-cover, .fishing-cover)[data-cover-fit] img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+:is(.article-cover, .fishing-cover)[data-cover-fit="contain"] img {
+  object-fit: contain;
+  background: var(--coast, #eaf0f1);
+}
+
+.article-prose, .article-prose .article-block { display: flow-root; }
+.article-photo { margin: 1.65rem 0; }
+.article-photo img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.article-photo figcaption { margin-top: .5rem; font-size: .8rem; }
+@media (min-width: 700px) {
+  .article-photo--left, .article-photo--right { width: min(42%, 300px); margin-block: .4rem 1rem; clear: both; }
+  .article-photo--left { float: left; margin-right: 1.4rem; }
+  .article-photo--right { float: right; margin-left: 1.4rem; }
+  .article-photo--left img, .article-photo--right img { width: 100%; }
+}

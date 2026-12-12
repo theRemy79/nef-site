@@ -1,6 +1,6 @@
 "use client";
 
-import { Thumbnail, useConfig, useListQuery } from "@payloadcms/ui";
+import { Thumbnail, useConfig, useListDrawerContext, useListQuery } from "@payloadcms/ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,6 +12,7 @@ const preferenceKey = "payload-media-library-view";
 export function MediaLibraryView() {
   const { config } = useConfig();
   const pathname = usePathname();
+  const { isInDrawer, onSelect } = useListDrawerContext();
   const { collectionSlug, data, isGroupingBy } = useListQuery();
   const [view, setView] = useState<View>("list");
   const mediaPath = `${config.routes.admin}/collections/media`;
@@ -29,7 +30,8 @@ export function MediaLibraryView() {
     } catch {}
   }
 
-  if (collectionSlug !== "media" || pathname?.replace(/\/$/, "") !== mediaPath || isGroupingBy) return null;
+  const supportedView = isInDrawer ? Boolean(onSelect) : pathname?.replace(/\/$/, "") === mediaPath;
+  if (collectionSlug !== "media" || !supportedView || isGroupingBy) return null;
 
   return (
     <section className={styles.view} data-media-library-view={view} aria-label="Media display">
@@ -42,12 +44,23 @@ export function MediaLibraryView() {
           {data?.docs.map((doc) => {
             const filename = doc.filename || `Media ${doc.id}`;
             const preview = doc.mimeType?.startsWith("image/") ? doc.thumbnailURL || doc.url : undefined;
+            const contents = (
+              <>
+                <Thumbnail doc={doc} fileSrc={preview} loading="lazy" size="expand" />
+                <span className={styles.filename}>{filename}</span>
+              </>
+            );
             return (
               <li key={doc.id}>
-                <Link className={styles.card} href={`${mediaPath}/${encodeURIComponent(String(doc.id))}`}>
-                  <Thumbnail doc={doc} fileSrc={preview} loading="lazy" size="expand" />
-                  <span className={styles.filename}>{filename}</span>
-                </Link>
+                {isInDrawer ? (
+                  <button type="button" className={styles.card} onClick={() => onSelect?.({
+                    collectionSlug: "media", doc, docID: doc.id,
+                  })}>{contents}</button>
+                ) : (
+                  <Link className={styles.card} href={`${mediaPath}/${encodeURIComponent(String(doc.id))}`}>
+                    {contents}
+                  </Link>
+                )}
               </li>
             );
           })}

@@ -89,6 +89,7 @@ class Deploy(network.Deploy):
         self.configure()
         state = json.loads(self.receipt.read_text())
         self.seed(state)
+        self.migrate_article_editorial(state, ROOT / "migrations/0005_article_editorial.sql")
         self.wrangler('deploy', '--config', str(self.config))
         secret = dict(line.split('=', 1) for line in (ROOT / '.env.local').read_text().splitlines() if '=' in line)
         self.wrangler('secret', 'put', 'PAYLOAD_SECRET', '--config', str(self.config), stdin=secret['PAYLOAD_SECRET'] + '\n')
