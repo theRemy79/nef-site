@@ -1,3 +1,4 @@
+import { articleAuthor, articleBody, articleHeroFields, articleSort, prepareArticle } from './lib/article-editorial'
 import { admin, adminField, isAdmin, isStaff } from './lib/ad-access'
 import { mediaChanging, mediaChanged, mediaDeleting, destinationChanging } from './lib/ad-cms'
 import { videoURL } from './lib/video'
@@ -108,14 +109,45 @@ function editorial(slug: string, fields: Field[]): CollectionConfig {
       || 'Enter an episode path such as /watch/boston-harbor/',
   }
   const base = slug === 'episodes' ? common.map(field => field === contentPath ? path : field) : common
-  return { slug, access: editorialAccess, admin: { useAsTitle: 'title', preview: (doc) => `/preview/${slug}/${doc.id}/` }, fields: withEditorialHelp([...base, ...fields], slug) }
+  const config: CollectionConfig = {
+    slug, access: editorialAccess,
+    admin: { useAsTitle: 'title', preview: (doc) => `/preview/${slug}/${doc.id}/` },
+    fields: withEditorialHelp([...base, ...fields], slug),
+  }
+  if (slug !== 'articles') return config
+
+  return {
+    ...config, defaultSort: articleSort, hooks: { beforeChange: [prepareArticle] },
+    admin: { ...config.admin, defaultColumns: ['title', 'status', 'publishedAt'] },
+    fields: [
+      ...config.fields.flatMap((field): Field[] => {
+        if (!('name' in field)) return [field]
+        if (field.name === 'body') return [{ ...articleBody, admin: field.admin } as Field]
+        if (field.name === 'cover') return [{
+          name: 'cover', type: 'upload', relationTo: 'media', label: 'Hero / card image',
+          admin: { className: 'article-cover-field', description: 'Required to publish. Existing archive images can supply the card image.' },
+        }, ...articleHeroFields]
+        if (field.name === 'publishedAt') return [{
+          ...field, label: 'Article date',
+          admin: { description: 'Controls article order. Defaults to first publication and stays the same when you edit.' },
+        } as Field]
+        return [field]
+      }),
+      articleAuthor,
+    ],
+  }
 }
 
 export const collections: CollectionConfig[] = [
   { slug: 'users', auth: true,
     access: { create: admin, delete: admin, read: ({ req }) => isAdmin(req) || (req.user ? { id: { equals: req.user.id } } : false),
       update: ({ req }) => isAdmin(req) || (req.user ? { id: { equals: req.user.id } } : false) },
-    fields: [{ name: 'role', type: 'select', required: true, defaultValue: 'editor', options: ['admin', 'editor'],
+    fields: [
+      { name: 'bylineName', type: 'text', label: 'Public byline name',
+        admin: { description: 'Displayed on articles credited to your account.' } },
+      { name: 'authorImage', type: 'upload', relationTo: 'media',
+        admin: { description: 'Optional public portrait displayed beside your byline.' } },
+      { name: 'role', type: 'select', required: true, defaultValue: 'editor', options: ['admin', 'editor'],
       admin: { description: 'Controls access to the editor or to full site administration.' },
       saveToJWT: true, access: { create: adminField, update: adminField },
       hooks: { beforeChange: [async ({ value, operation, req }) => operation === 'create' && !req.user &&

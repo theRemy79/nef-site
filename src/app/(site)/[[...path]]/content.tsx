@@ -1,3 +1,5 @@
+import ArticlePhoto from '@/components/ArticlePhoto'
+import { articleByline } from '@/lib/article-byline'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -78,8 +80,10 @@ function Contents({ headings }: { headings: ReturnType<typeof articleOutline> })
 
 export async function Article({ story }: { story: Story }) {
   const location = placeOf(story)
+  const author = await articleByline(story.id)
   const { archiveCredit, archivePhotography } = story
-  const sameCredit = archiveCredit && archiveCredit === archivePhotography
+  const authorName = author?.name || archiveCredit
+  const sameCredit = authorName && authorName === archivePhotography
   const coverCaption = story.coverCaption === `Photo by ${archivePhotography}.` ? undefined : story.coverCaption
   const body = story.body && articleLayout(story.body)
   const time = readingTime(story.body)
@@ -91,8 +95,11 @@ export async function Article({ story }: { story: Story }) {
         <Link className="eyebrow" href={story.category === 'archive' ? '/archive/' : `/${story.category || 'archive'}/`}>{story.category ? topics[story.category] : 'Fishing'}</Link>
         <h1>{story.title}</h1>
         <p className="fishing-dek">{story.summary}</p>
-        {(archiveCredit || archivePhotography) && <div className="fishing-credits">
-          {archiveCredit && <span>{sameCredit ? 'Written and photographed by' : 'By'} <strong>{archiveCredit}</strong></span>}
+        {(authorName || archivePhotography) && <div className="fishing-credits">
+          {authorName && <span className="article-author">
+            {author?.portrait && <img src={author.portrait} alt="" width={36} height={36} />}
+            <span>{sameCredit ? 'Written and photographed by' : 'By'} <strong>{authorName}</strong></span>
+          </span>}
           {archivePhotography && !sameCredit && <span>Photography by <strong>{archivePhotography}</strong></span>}
         </div>}
         <div className="fishing-byline">
@@ -101,7 +108,7 @@ export async function Article({ story }: { story: Story }) {
           {time && <span>{time}</span>}
         </div>
       </header>
-      {(story.cover || story.coverPath) && <figure className={`shell fishing-cover${story.coverPath === "/archive/moosehead.webp" && !story.cover ? " fishing-cover-moosehead" : ""}`}>
+      {!story.hideHeroImage && (story.cover || story.coverPath) && <figure data-cover-fit={story.coverFit || undefined} className={`shell fishing-cover${story.coverPath === "/archive/moosehead.webp" && !story.cover ? " fishing-cover-moosehead" : ""}`}>
         <img src={coverOf(story)} alt={typeof story.cover === 'object' ? story.cover?.alt || '' : ''} />
         {coverCaption && <figcaption className="cover-caption">{coverCaption}</figcaption>}
       </figure>}
@@ -114,6 +121,7 @@ export async function Article({ story }: { story: Story }) {
         <div className="article-prose">
           {body && <RichText data={body} converters={({ defaultConverters }) => ({
             ...defaultConverters,
+            upload: ({ node }) => <ArticlePhoto node={node} />,
             heading: args => {
               const converter = defaultConverters.heading
               const heading = typeof converter === 'function' ? converter(args) : converter
