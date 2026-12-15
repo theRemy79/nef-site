@@ -337,15 +337,20 @@ h2,h3{text-transform:uppercase}
 .article-author { display: inline-flex; align-items: center; gap: .55rem; }
 .article-author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 
-:is(.article-cover, .fishing-cover)[data-cover-fit] img {
+.fishing-cover[data-cover-fit] img {
   width: 100%;
   max-height: none;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-:is(.article-cover, .fishing-cover)[data-cover-fit="contain"] img {
+.fishing-cover[data-cover-fit="contain"] img {
   object-fit: contain;
-  background: var(--coast, #eaf0f1);
+  background-color: #e4e9ea;
+  background-image:
+    linear-gradient(rgb(228 233 234 / 85%), rgb(228 233 234 / 85%)),
+    url("/images/fishing-chart-blueprint.webp");
+  background-position: center;
+  background-size: cover;
 }
 
 .article-prose, .article-prose .article-block { display: flow-root; }
