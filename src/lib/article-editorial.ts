@@ -22,8 +22,11 @@ export const articleHeroFields: Field[] = [
   },
   {
     name: 'coverFit', type: 'select', label: 'Hero image fit', defaultValue: 'cover',
-    options: [{ label: 'Fill frame (crop if needed)', value: 'cover' }, { label: 'Full image', value: 'contain' }],
-    admin: { condition: (data) => !data.hideHeroImage },
+    options: [{ label: 'Fill frame (crop if needed)', value: 'cover' }, { label: 'Full image (original proportions)', value: 'contain' }],
+    admin: {
+      condition: (data) => !data.hideHeroImage,
+      description: 'Full image keeps the original proportions and shows the fishing blueprint around the photo. Fill frame crops as needed. Check the result in Preview.',
+    },
   },
 ]
 
