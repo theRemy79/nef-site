@@ -31,8 +31,8 @@ img{max-width:100%}
 .header-inner{display:flex;align-items:center;gap:clamp(1rem,3.4vw,2.8rem);min-height:100px}
 .brand{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none}
 .brand img{display:block;width:auto;height:60px}
-.site-footer .brand{padding:5px 8px;background:var(--canvas);border-radius:4px}
-.site-footer .brand img{height:47px}
+.site-footer .brand{width:fit-content}
+.site-footer .brand img{height:47px;filter:brightness(0) invert(1)}
 @media(max-width:960px){.site-header .brand img{height:54px}}
 .main-nav{display:flex;align-items:center;gap:clamp(.8rem,2vw,1.65rem);margin-left:auto}
 .main-nav>a{color:var(--ink);font-size:.95rem;font-weight:600;text-decoration:none;white-space:nowrap;padding-block:.45rem;border-bottom:2px solid transparent}

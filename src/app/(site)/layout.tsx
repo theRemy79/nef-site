@@ -13,7 +13,7 @@ export const metadata = {
 
 function Wordmark() {
   return <Link className="brand fishing-mark" href="/" aria-label="New England Fishing home">
-    <img src="/neb-logo.svg" width="368" height="156" alt="" />
+    <img src="/new-england-fishing.svg" width="368" height="157" alt="" />
   </Link>
 }
 
