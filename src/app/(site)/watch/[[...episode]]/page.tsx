@@ -1,3 +1,4 @@
+import AdSlot from "@/components/AdSlot"
 import EpisodeDetail from "@/components/EpisodeDetail";
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -50,6 +51,7 @@ export default async function Watch({ params, searchParams }: Props) {
       </div>
       <figure><img src={fishingTV.image} alt="" fetchPriority="high" /></figure>
     </section>
+    <div className="shell"><AdSlot placementKey="watch-middle" /></div>
     <section className="shell section watch-library" id="episodes">
       <div className="section-heading">
         <h2>{season ? `Season ${season}` : 'Episodes'}</h2>

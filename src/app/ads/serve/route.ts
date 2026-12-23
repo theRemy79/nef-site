@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       typeof destination !== "string" ||
       destination.length > 250 ||
       !/^[a-z0-9-]{1,70}$/.test(placement) ||
-      !(destination === "*" || /^\/destinations\/[a-z0-9-]+\/(?:[a-z0-9-]|%[a-f0-9]{2})+\/$/.test(destination))
+      !(destination === "*" || /^\/destinations\/(?:(?:[a-z0-9-]|%[a-f0-9]{2})+\/){1,2}$/.test(destination))
     )
       return new Response(null, { status: 400, headers: noStore });
     const { db, secret, demo } = await adContext(req);

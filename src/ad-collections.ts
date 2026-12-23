@@ -129,7 +129,13 @@ export const Campaigns: CollectionConfig = {
           "Share is a percentage of eligible placement opportunities, not a promised audience. Whole UTC days are reserved; end time is exclusive.",
       },
       fields: [
-        relation("placement", "placements"),
+        {
+          ...relation("placement", "placements"),
+          filterOptions: ({ data }: { data: { demo?: boolean } }) => ({
+            active: { equals: true },
+            ...(data?.demo ? {} : { key: { not_in: ["demo-leaderboard", "partners-middle"] } }),
+          }),
+        },
         {
           name: "share",
           type: "number",

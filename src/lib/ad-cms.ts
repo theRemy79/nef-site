@@ -61,6 +61,10 @@ export async function resolveAdUnits(doc: any, req: any) {
       fail(
         "Destination-targeted campaigns must use destination placements. Create a separate sitewide display campaign for homepage, directory or sidebar inventory.",
       );
+    if (placement.key === "partners-middle")
+      fail("This site does not have a Partners page. Choose another placement.");
+    if (!doc.demo && placement.key === "demo-leaderboard")
+      fail("The demo lab is only for mock campaigns.");
     if (!placement.active) fail("Every allocated placement must be active.");
     if (seen.has(placement.key))
       fail("A placement can appear only once per campaign.");

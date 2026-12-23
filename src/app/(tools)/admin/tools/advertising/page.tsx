@@ -1,3 +1,4 @@
+import AdPostingGuide from "@/components/AdPostingGuide";
 import { requireAdvertisingStaff } from "@/lib/ad-tools";
 import { advertisingReport } from "@/lib/ad-report";
 import AdReport from "@/components/AdReport";
@@ -27,6 +28,7 @@ export default async function Page() {
         <a href="#measurement">How delivery is measured ↓</a>
       </aside>
     </header>
-    <AdReport report={await advertisingReport(payload)} />
+    <AdPostingGuide site="New England Fishing" golf={false} />
+      <AdReport report={await advertisingReport(payload)} />
   </main>;
 }

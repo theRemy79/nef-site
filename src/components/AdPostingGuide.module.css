@@ -1,0 +1,18 @@
+.guide {
+  background: white;
+  color: #12364a;
+  border: 1px solid #ccdce0;
+  border-top: 4px solid #11716c;
+  margin: 0 0 2rem;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.guide header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.guide h2 { margin: 0; font: 700 1.6rem/1.2 system-ui, sans-serif; }
+.guide span, .guide p { color: #405665; font-size: .94rem; }
+.guide ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); padding-left: 1.35rem; gap: 1rem 2rem; margin: 1.25rem 0; }
+.guide li::marker, .guide a, .guide summary { font-weight: 700; color: #075f60; }
+.guide a { text-decoration: underline; text-underline-offset: .18em; }
+.guide p { margin: .5rem 0 0; max-width: 90ch; }
+.guide details { border-top: 1px solid #d6e3e5; padding-top: 1rem; }
+.guide summary { cursor: pointer; }
