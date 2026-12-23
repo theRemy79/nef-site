@@ -29,6 +29,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <a href="https://golfandleisurenewengland.com/">Golf</a>
           <a href="https://newengland-boating.pages.dev/">Boating</a>
           <Link href="/" aria-current="true">Fishing</Link>
+          <a href="https://adventuresnortheast.tv/">Adventures</a>
         </nav>
       </div></div>
       <div className="fishing-header"><div className="shell">

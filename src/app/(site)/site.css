@@ -24,7 +24,7 @@ img{max-width:100%}
 .topline{background:var(--deep);color:var(--bright)}
 .topline .shell{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:1rem}
 .topline .shell>span{font-size:.74rem;letter-spacing:.12em}
-.network-nav{display:flex;gap:clamp(.65rem,2.1vw,1.7rem)}
+.network-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.65rem,2.1vw,1.7rem)}
 .network-nav a{font-size:.8rem;padding:.45rem 0 .35rem;white-space:nowrap;color:#c9dee3;text-decoration:none;border-bottom:2px solid transparent}
 .network-nav a:is(:hover,[aria-current]){color:#fff;border-color:currentColor}
 .site-header{border-bottom:1px solid var(--line);background:var(--canvas)}
