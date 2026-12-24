@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import HelpTip from "./HelpTip";
 import { deliveryColumns, scheduleColumns } from "@/lib/report-help";
-export default function AdReport({ report }: { report: any }) {
+export default function AdReport({ report, admin }: { report: any; admin: boolean }) {
   const router = useRouter(),
     [mode, setMode] = useState("demo");
   const rows = report.rows.filter((r: any) => !!r.demo === (mode === "demo"));
@@ -120,7 +120,7 @@ export default function AdReport({ report }: { report: any }) {
       <section className="report-panel" aria-labelledby="delivery-title">
         <header className="report-section-heading">
           <div>
-            <p className="eyebrow">DELIVERY BREAKDOWN</p>
+            <p className="eyebrow">Delivery breakdown</p>
             <h2 id="delivery-title">Performance by placement</h2>
           </div>
           <p>
@@ -205,15 +205,15 @@ export default function AdReport({ report }: { report: any }) {
             Opportunities repeat for each campaign in the same placement; they
             are not unique visitors or a total to add across rows.
           </p>
-          <a href="#measurement">
-            Read the measurement definitions ↗
+          <a href={admin ? "/admin/tools/field-guide/#measurement" : "/admin/tools/field-guide/#editor-measurement"}>
+            Read the measurement field guide ↗
           </a>
         </div>
       </section>
       <section className="report-panel" aria-labelledby="schedule-title">
         <header className="report-section-heading">
           <div>
-            <p className="eyebrow">BOOKED INVENTORY</p>
+            <p className="eyebrow">Booked inventory</p>
             <h2 id="schedule-title">Campaign schedule</h2>
           </div>
           <p>Schedules are shown separately from measured activity.</p>
@@ -292,17 +292,17 @@ export default function AdReport({ report }: { report: any }) {
           </table>
         </div>
       </section>
-      <section className="report-explainer" id="measurement">
+      <section className="report-explainer">
         <div>
-          <p className="eyebrow">A QUICK REFERENCE</p>
+          <p className="eyebrow">A quick reference</p>
           <h2>How these numbers work</h2>
           <p>{report.methodology}</p>
         </div>
         <a
           className="button button-outline"
-          href="#delivery-model"
+          href={admin ? "/admin/tools/field-guide/#delivery-model" : "/admin/tools/field-guide/#editor-delivery-model"}
         >
-          Review booking rules ↑
+          Open the field guide ↗
         </a>
       </section>
     </div>

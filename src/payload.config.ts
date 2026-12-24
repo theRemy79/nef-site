@@ -22,7 +22,7 @@ if (!secret) throw new Error('Set a dedicated Fishing PAYLOAD_SECRET')
 
 export default buildConfig({
   auth: { passwordHashIterations: 100000 },
-  admin: { user: 'users', components: { beforeNavLinks: ['@/components/AdvertisingAdminLink'] }, meta: { titleSuffix: ' · New England Fishing' } },
+  admin: { user: 'users', components: { beforeDashboard: ['@/components/EditorWelcome#EditorWelcome'], beforeNavLinks: ['@/components/AdminGuideLink#AdminGuideLink'] }, meta: { titleSuffix: ' · New England Fishing' } },
   secret,
   serverURL: env.SITE_URL,
   collections: [...collections, Advertisers, Placements, Campaigns, Orders],

@@ -24,7 +24,7 @@ export default function AdPostingGuide({ site, golf }: { site: string; golf: boo
       <details>
         <summary>Before you approve and how to check delivery</summary>
         <p>Complete the business name, contact email and brief. For a homepage ad, leave Destination blank. Use the placement inside Allocations. The separate Placement and Creative fields are for older records.</p>
-        <p>Enter the agreed dates and quote in cents. The end is exclusive and every UTC day touched counts toward capacity. Check the full landing URL, then check Creative Approved and save with status approved.</p>
+        <p>Enter the agreed dates and quote in dollars. The end is exclusive and every UTC day touched counts toward capacity. Check the full landing URL, then check Creative Approved and save with status approved.</p>
         <p>Approval reserves inventory. Commercial delivery requires a verified paid order, active advertiser and placement, and current dates. Check Commercial campaigns only below. Pause keeps the reservation. Cancel releases it.</p>
         <p>{golf ? "Watch banner appears on Articles. Partners banner appears on Partners." : "Watch banner appears on the Watch index. There is no Partners banner on this site."} Use the demo lab only for practice.</p>
       </details>

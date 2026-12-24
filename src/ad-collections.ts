@@ -159,7 +159,20 @@ export const Campaigns: CollectionConfig = {
       ["requested", "quoted", "approved", "paused", "rejected", "cancelled"],
       "requested",
     ),
-    { name: "quoteCents", type: "number", min: 1 },
+    {
+      name: "quoteCents",
+      label: "Quoted Campaign Price ($)",
+      type: "number",
+      min: 1,
+      validate: (value: unknown) => value == null || (typeof value === "number" && Number.isSafeInteger(value) && value > 0)
+        || "Enter a positive campaign price with up to two decimal places.",
+      admin: {
+        components: {
+          Field: "@/components/QuotePrice#QuotePrice",
+          Cell: "@/components/QuotePrice#QuoteCell",
+        },
+      },
+    },
     { name: "currency", type: "select", options: ["usd"], defaultValue: "usd" },
     relation("creative", "media"),
     {

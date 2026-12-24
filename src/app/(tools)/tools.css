@@ -1,0 +1,155 @@
+.tools-shell {
+  background: #102e40;
+  color: white;
+  padding: 22px max(24px, calc((100vw - 1320px) / 2));
+}
+.tools-shell a {
+  color: white;
+}
+.tools-shell-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tools-shell nav {
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.tools-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.tools-card {
+  display: block;
+  padding: 24px;
+  border: 1px solid #ccd7dd;
+  background: white;
+  text-decoration: none;
+}
+.tools-card h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+.tools-handbook {
+  max-width: 900px;
+  margin: auto;
+  padding: 48px 24px;
+  font: 17px/1.75 system-ui;
+}
+.tools-handbook h1 {
+  font-size: 42px;
+  line-height: 1.2;
+}
+.tools-handbook h2 {
+  font-size: 28px;
+  margin: 40px 0 16px;
+}
+.tools-handbook li {
+  margin-bottom: 10px;
+}
+.tools-handbook code {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .tools-shell {
+    display: none;
+  }
+}
+
+.operations-header-single {
+  display: block;
+}
+.operations-header-single > p + p,
+.operations-header-single > .account-form {
+  margin-top: 16px;
+}
+.operations-section {
+  margin-block: 24px;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid #d6e2e7;
+  border-radius: 8px;
+  background: white;
+}
+.operations-section > h2 {
+  margin: 0 0 16px;
+  font-size: 30px;
+}
+.operations-section > p + p,
+.operations-section > ol + p,
+.operations-section > .operations-table-wrap + p {
+  margin-top: 16px;
+}
+.operations-section > ol {
+  padding-inline-start: 24px;
+}
+.operations-section > ol > li + li {
+  margin-top: 8px;
+}
+.operations-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.operations-table-wrap > table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.operations-table-wrap th,
+.operations-table-wrap td {
+  padding: 12px;
+  border-bottom: 1px solid #d6e2e7;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.operations-table-wrap th {
+  background: #eef3f5;
+}
+.tools-example-banner,
+.tools-example-rail {
+  display: grid;
+  min-height: 90px;
+  place-items: center;
+  padding: 16px;
+  color: white;
+  background: #344b59;
+  text-align: center;
+}
+.tools-example-masthead {
+  min-height: 180px;
+}
+.tools-takeover-preview {
+  display: grid;
+  grid-template-columns: minmax(90px, 160px) minmax(0, 1fr) minmax(90px, 160px);
+  gap: 12px;
+}
+.tools-takeover-content img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+}
+.tools-takeover-content h2 {
+  margin: 16px 0;
+}
+@media (max-width: 760px) {
+  .tools-takeover-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tools-example-rail {
+    display: none;
+  }
+  .tools-example-masthead {
+    min-height: 100px;
+  }
+}
+
+.admin-guide-page {
+  overflow-wrap: anywhere;
+}

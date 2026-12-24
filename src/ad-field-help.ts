@@ -34,7 +34,7 @@ const help: Record<string, Record<string, string>> = {
     "startsAt": "Start of the ad delivery window.",
     "endsAt": "Exclusive end of the ad delivery window.",
     "status": "Staff approval and delivery state. Approved campaigns still require valid dates and creative.",
-    "quoteCents": "Quoted campaign price in whole cents.",
+    "quoteCents": "Enter US dollars, for example 1250 or $1,250.00.",
     "currency": "Currency used for the campaign quote.",
     "creative": "Fallback image for older campaigns with no allocation rows.",
     "clickURL": "URL visitors open when they click the ad.",

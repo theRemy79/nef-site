@@ -201,7 +201,7 @@ export async function validateCampaign({ data, originalDoc, req }: any) {
       "Mock advertisers require mock campaigns; commercial advertisers require commercial campaigns.",
     );
   if (!doc.demo && (!Number.isInteger(doc.quoteCents) || doc.quoteCents < 1))
-    fail("An approved commercial campaign needs a positive quote in cents.");
+    fail("An approved commercial campaign needs a positive campaign price.");
   const days = flightDays(doc.startsAt, doc.endsAt),
     units = await resolveAdUnits(doc, req);
   const db = await database();
