@@ -5,7 +5,6 @@
   const brands = [
     { name: 'NBC Boston', file: 'nbc-boston.png', width: 150, height: 63 },
     { name: 'NBC Sports Boston', file: 'nbc-sports-boston.png', width: 500, height: 163 },
-    { name: 'NECN', file: 'necn.png', width: 150, height: 51 },
   ]
 
   const strip = document.createElement('nmg-broadcast-partners')
