@@ -16,7 +16,7 @@ type Period = {
 }
 type NOAAEvent = { t: string; v: string; type: 'H' | 'L' }
 
-const userAgent = 'Northeast Media Group Water Conditions (newengland-fishing.pages.dev)'
+const userAgent = 'Northeast Media Group Water Conditions (fishing.northeastmediagroup.com)'
 const cors = {
   'Access-Control-Allow-Origin': 'https://newengland-boating.pages.dev',
   'X-Content-Type-Options': 'nosniff',

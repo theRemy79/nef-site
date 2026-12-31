@@ -12,7 +12,7 @@ PRIVATE = ROOT / '.cloudflare'
 PAGE = 'newengland-fishing'
 WORKER = 'nef-cms-dev'
 BUCKET = 'nef-cms-dev-media'
-SITE = f'https://{PAGE}.pages.dev'
+SITE = 'https://fishing.northeastmediagroup.com'
 spec = importlib.util.spec_from_file_location('network_cloudflare', ROOT.parent / 'newengland-boating/scripts/cloudflare.py')
 network = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(network)
@@ -24,6 +24,7 @@ class Deploy(network.Deploy):
     def configure(self):
         self.provision()
         config = json.loads(self.config.read_text())
+        config['vars']['SITE_URL'] = SITE
         config['vars']['DEMO_ADS'] = 'enabled'
         self.save(self.config, config)
 

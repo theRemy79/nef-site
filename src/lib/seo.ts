@@ -23,7 +23,7 @@ type PageDefaults = {
 }
 
 const siteName = 'New England Fishing'
-const defaultOrigin = 'https://newengland-fishing.pages.dev'
+const defaultOrigin = 'https://fishing.northeastmediagroup.com'
 
 function webURL(value: string | null | undefined, base: string) {
   const input = value?.trim()
