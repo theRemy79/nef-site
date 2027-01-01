@@ -43,7 +43,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <nav className="network-nav" aria-label="Network sites">
           <a href={origin}>Directory</a>
           <a href="https://golfandleisurenewengland.com/">Golf</a>
-          <a href="https://newengland-boating.pages.dev/">Boating</a>
+          <a href="https://newenglandboating.com/">Boating</a>
           <Link href="/" aria-current="true">Fishing</Link>
           <a href="https://adventuresnortheast.tv/">Adventures</a>
         </nav>
@@ -68,7 +68,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </nav>
         <nav aria-label="Our network"><h3>Our network</h3>
           <a href={origin}>My Northeast Guide</a><a href="https://golfandleisurenewengland.com/">Golf & Leisure New England</a>
-          <a href="https://newengland-boating.pages.dev/">New England Boating</a>
+          <a href="https://newenglandboating.com/">New England Boating</a>
         </nav>
       </div>
       <div className="shell footer-bottom"><span>© {new Date().getFullYear()} New England Fishing · Northeast Media Group</span>

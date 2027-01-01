@@ -72,8 +72,11 @@ class Deploy(network.Deploy):
                 columns = [row[1] for row in source.execute(f'PRAGMA table_info({table})')]
                 for row in source.execute(f'SELECT * FROM "{table}"'):
                     values = dict(zip(columns, row))
-                    if table in {'campaigns', 'ad_flights'} and values.get('click_url'):
-                        values['click_url'] = values['click_url'].replace('http://localhost:8833', SITE)
+                    click = {'campaigns': 'click_u_r_l', 'ad_flights': 'click_url'}.get(table)
+                    if click and values.get(click):
+                        for host in ('http://localhost:8833/', 'https://newengland-fishing.pages.dev/'):
+                            if values[click].startswith(host):
+                                values[click] = SITE + '/' + values[click][len(host):]
                     literals = [source.execute('SELECT quote(?)', (value,)).fetchone()[0] for value in values.values()]
                     statements.append(f'INSERT OR REPLACE INTO "{table}" VALUES ({", ".join(literals)});')
             fd = os.open(dump, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

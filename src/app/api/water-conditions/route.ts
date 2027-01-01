@@ -18,7 +18,7 @@ type NOAAEvent = { t: string; v: string; type: 'H' | 'L' }
 
 const userAgent = 'Northeast Media Group Water Conditions (fishing.northeastmediagroup.com)'
 const cors = {
-  'Access-Control-Allow-Origin': 'https://newengland-boating.pages.dev',
+  'Access-Control-Allow-Origin': 'https://newenglandboating.com',
   'X-Content-Type-Options': 'nosniff',
 }
 const cached = new Map<string, { expires: number; value: ReturnType<typeof conditions> }>()

@@ -16,6 +16,6 @@ export default function PrivacyPolicy() {
     <h2>Children and updates</h2>
     <p>The site is for a general audience and is not directed to children under 13. If you believe a child has provided personal information, please contact us. We post updates to this notice here.</p>
     <h2>Contact</h2>
-    <p>For privacy questions or requests, use the <a href="https://newengland-boating.pages.dev/contact-us/">Northeast Media Group contact page</a>.</p>
+    <p>For privacy questions or requests, use the <a href="https://newenglandboating.com/contact-us/">Northeast Media Group contact page</a>.</p>
   </article>
 }

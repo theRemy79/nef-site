@@ -1,5 +1,5 @@
-export const origin = 'https://directory-mneg.pages.dev'
 export const directory = 'https://directory.mynortheastguide.com'
+export const origin = directory
 export const getListed = origin + '/partners/?site=fishing'
 
 
