@@ -139,7 +139,14 @@ function editorial(slug: string, fields: Field[]): CollectionConfig {
 }
 
 export const collections: CollectionConfig[] = [
-  { slug: 'users', auth: true,
+  { slug: 'users',
+    auth: {
+      forgotPassword: {
+        expiration: 3600000,
+        minRequestInterval: 60000,
+        generateEmailSubject: () => 'Reset your New England Fishing password',
+      },
+    },
     access: { create: admin, delete: admin, read: ({ req }) => isAdmin(req) || (req.user ? { id: { equals: req.user.id } } : false),
       update: ({ req }) => isAdmin(req) || (req.user ? { id: { equals: req.user.id } } : false) },
     fields: [

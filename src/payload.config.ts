@@ -1,3 +1,4 @@
+import { staffEmail } from './lib/staff-email'
 import { buildConfig } from 'payload'
 import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -25,6 +26,7 @@ export default buildConfig({
   admin: { user: 'users', components: { beforeDashboard: ['@/components/EditorWelcome#EditorWelcome'], beforeNavLinks: ['@/components/AdminGuideLink#AdminGuideLink'] }, meta: { titleSuffix: ' · New England Fishing' } },
   secret,
   serverURL: env.SITE_URL,
+  email: () => staffEmail(env.NMG_STAFF_RESEND_API_KEY),
   collections: [...collections, Advertisers, Placements, Campaigns, Orders],
   globals: [AdvertisingSettings],
   custom: { demoAds: env.DEMO_ADS === 'enabled' },
