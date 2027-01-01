@@ -12,6 +12,7 @@ test('sends Payload reset links intact from the verified site domain', async () 
   await staffEmail('re_example', async (url, options) => {
     calls++
     assert.equal(url, 'https://api.resend.com/emails')
+    assert.equal(options?.redirect, 'manual')
     assert.equal(new Headers(options?.headers).get('Authorization'), 'Bearer re_example')
     assert.deepEqual(JSON.parse(String(options?.body)), {
       ...message, from: 'New England Fishing <accounts@mail.mynortheastguide.com>',
@@ -27,4 +28,9 @@ test('rejects missing credentials and multiple recipients and hides provider det
   const adapter = staffEmail('re_example', send)
   await assert.rejects(adapter.sendEmail({ ...message, to: 'one@example.org,two@example.org' }), /Invalid/)
   await assert.rejects(adapter.sendEmail(message), { message: 'Staff email delivery failed (HTTP 403)' })
+})
+
+test('rejects redirects without forwarding the key or reset link', async () => {
+  const adapter = staffEmail('re_example', async () => Response.redirect('https://example.org/', 307))
+  await assert.rejects(adapter.sendEmail(message), /HTTP 307/)
 })

@@ -15,7 +15,7 @@ export function staffEmail(key: string | undefined, send = fetch): ReturnType<Pa
           typeof html !== 'string' || !subject) throw Error('Invalid staff email')
       const response = await send('https://api.resend.com/emails', {
         method: 'POST',
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(10000),
         headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: brand + ' <' + sender + '>', to, subject, html }),
